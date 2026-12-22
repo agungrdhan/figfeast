@@ -1,0 +1,62 @@
+{
+  "name": "figfeast",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FigFeast — local-first Figma backup assistant",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "PORT=3141 node --env-file=.env server.mjs",
+    "electron": "electron .",
+    "build": "node --env-file=.env node_modules/.bin/electron-builder --mac",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright": "^1.60.0"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.figfeast.app",
+    "productName": "FigFeast",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/playwright/**/*",
+      "node_modules/playwright-core/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] }
+      ],
+      "hardenedRuntime": true,
+      "darkModeSupport": true,
+      "protocols": [
+        { "name": "FigFeast OAuth", "schemes": ["figfeast"] }
+      ]
+    },
+    "dmg": {
+      "title": "FigFeast",
+      "window": { "width": 560, "height": 340 },
+      "contents": [
+        { "x": 140, "y": 160, "type": "file" },
+        { "x": 420, "y": 160, "type": "link", "path": "/Applications" }
+      ],
+      "background": null
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "public/**/*",
+      "index.html",
+      "server.mjs",
+      "!node_modules/.cache/**/*",
+      "!**/.DS_Store"
+    ],
+    "extraResources": [],
+    "electronLanguages": ["en"]
+  }
+}

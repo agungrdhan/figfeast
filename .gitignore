@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+.figfeast-session.json
+
+# Local Figma backup artifacts
+*.fig
+*.jam
+*.deck
+*.buzz
+*.site
+*.make
+dist/
+.superpowers/
